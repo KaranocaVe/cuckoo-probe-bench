@@ -12,7 +12,14 @@ Serializing the second bucket address raised dependent lookup latency by 1.58–
 
 [Experiment notes and reproduction](results/cross-platform-2026-12-11/) ·
 [Per-seed medians](results/cross-platform-2026-12-11/medians.csv) ·
-[Comparison figure](results/cross-platform-2026-12-11/speedups.png)
+[Typst source](results/cross-platform-2026-12-11/figures/benchmarks.typ) ·
+[Render instructions](results/cross-platform-2026-12-11/#render-the-readme-figures)
+
+![Across seven CPUs, SIMD reaches 1.43–2.54× unrolled scalar throughput at 32 KiB. At 256 MiB it reaches 1.33–2.81× without prefetch and 0.96–1.21× with matched prefetch.](results/cross-platform-2026-12-11/figures/simd-throughput.png)
+
+![At 256 MiB, software prefetch raises unrolled scalar throughput by 2.03–3.47× across seeds and raises SIMD throughput by 1.21–1.94×.](results/cross-platform-2026-12-11/figures/software-prefetch.png)
+
+![For 256 MiB dependent chains, waiting for the first bucket before computing the second bucket address raises latency to 1.58–1.79× the independent-address control.](results/cross-platform-2026-12-11/figures/address-dependency.png)
 
 ## Build and run
 

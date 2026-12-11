@@ -33,3 +33,15 @@ Linux 进程固定在启动前抽样较空闲的逻辑 CPU，选核时也检查�
 - [机器与编译器信息及原始数据](.)。各机目录中的 `manifest.json` 记录构建标志、CPU、缓存、选核时负载和命令。同目录的 `samples.csv` 包含逐轮时间和校验和。
 - [汇总数据](medians.csv) 与 [绘图脚本](plot.R)。折线端点是两组种子各自的比值，误差范围仅反映种子间观测差异。
 - [复跑脚本](run.py) 与 [汇总脚本](summarize.py)。将 `run.py` 放在指定提交的干净副本根目录，运行 `python3 run.py g++ 2c4c3652b885da14ba3fe58807df32c9b03f5fa3`。macOS 传入 `clang++`。复跑脚本写入 `build/` 与 `measurements/`。无 CMake 的 Linux ARM 机器用等效的 GCC 编译命令。
+
+## Render the README figures
+
+[Typst 源码](figures/benchmarks.typ) 直接读取 [两个种子的中位数](medians.csv)。
+[渲染脚本](figures/render.sh) 下载并校验 Liquid Glass v0.1.0 和 Inter 字体，生成首页的三张 PNG。构建使用 Typst 0.15.1，并需要 `curl`、`tar` 以及 `sha256sum` 或 `shasum`。
+[Liquid Glass for Typst](https://github.com/KaranocaVe/liquid-glass-typst/releases/tag/v0.1.0)
+
+在仓库根目录运行以下命令。
+
+```sh
+sh results/cross-platform-2026-12-11/figures/render.sh
+```
