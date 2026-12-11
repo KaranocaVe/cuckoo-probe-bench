@@ -1,0 +1,35 @@
+{
+  "version": 5,
+  "cmakeMinimumRequired": { "major": 3, "minor": 24, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "release",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/release",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+    },
+    {
+      "name": "native",
+      "inherits": "release",
+      "binaryDir": "${sourceDir}/build/native",
+      "cacheVariables": { "CUCKOO_NATIVE": "ON" }
+    },
+    {
+      "name": "sanitize",
+      "inherits": "release",
+      "binaryDir": "${sourceDir}/build/sanitize",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug", "CUCKOO_SANITIZE": "ON" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "release", "configurePreset": "release" },
+    { "name": "native", "configurePreset": "native" },
+    { "name": "sanitize", "configurePreset": "sanitize" }
+  ],
+  "testPresets": [
+    { "name": "release", "configurePreset": "release", "output": { "outputOnFailure": true } },
+    { "name": "native", "configurePreset": "native", "output": { "outputOnFailure": true } },
+    { "name": "sanitize", "configurePreset": "sanitize", "output": { "outputOnFailure": true },
+      "environment": { "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1" } }
+  ]
+}

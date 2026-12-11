@@ -1,0 +1,3 @@
+Checks: '-*,clang-analyzer-*,bugprone-assert-side-effect,bugprone-branch-clone,bugprone-integer-division,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,performance-inefficient-vector-operation'
+WarningsAsErrors: '*'
+HeaderFilterRegex: '(src|tests)/.*'

@@ -1,0 +1,43 @@
+name: CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.label }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {label: "Linux x86-64 · GCC", os: ubuntu-24.04, cxx: g++, preset: release}
+          - {label: "Linux x86-64 · Clang ASan/UBSan", os: ubuntu-24.04, cxx: clang++, preset: sanitize}
+          - {label: "Linux AArch64 · GCC", os: ubuntu-24.04-arm, cxx: g++, preset: release}
+          - {label: "macOS AArch64 · Apple Clang", os: macos-15, cxx: clang++, preset: release}
+    runs-on: ${{ matrix.os }}
+    env:
+      CXX: ${{ matrix.cxx }}
+      PRESET: ${{ matrix.preset }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - run: cmake --preset "$PRESET"
+      - run: cmake --build --preset "$PRESET" --parallel 2
+      - run: ctest --preset "$PRESET"
+      - run: python3 scripts/run_matrix.py "build/$PRESET/cuckoo-bench" build/smoke
+      - run: python3 scripts/summarize.py build/smoke/*.csv > build/smoke-summary.csv
+
+  quality:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-format-18 clang-tidy-18 clang-18
+      - run: |
+          CXX=clang++-18 cmake --preset release -DCUCKOO_TIDY=ON             -DCUCKOO_CLANG_TIDY=clang-tidy-18 -DCUCKOO_CLANG_FORMAT=clang-format-18
+      - run: cmake --build --preset release --parallel 2
+      - run: cmake --build --preset release --target format-check
