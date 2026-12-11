@@ -1,6 +1,7 @@
 #include "kernels.hpp"
 #include "workload.hpp"
 
+#include <atomic>
 #include <barrier>
 #include <charconv>
 #include <chrono>
@@ -183,15 +184,16 @@ Measurement batch(const Options& options, const Variant& variant, const Table& t
 
     std::latch launched(1);
     std::barrier gate(static_cast<ptrdiff_t>(options.threads) + 1);
+    std::atomic<bool> abort_launch = false;
     std::vector<uint64_t> sums(options.threads);
-    std::vector<std::jthread> threads;
+    std::vector<std::thread> threads;
     threads.reserve(options.threads);
     try {
         for (unsigned i = 0; i < options.threads; ++i) {
-            threads.emplace_back([&, i](std::stop_token stop) {
+            threads.emplace_back([&, i] {
                 request_latency_qos();
                 launched.wait();
-                if (stop.stop_requested())
+                if (abort_launch.load(std::memory_order_relaxed))
                     return;
                 const auto begin = count * i / options.threads;
                 const auto end = count * (i + 1) / options.threads;
@@ -202,15 +204,18 @@ Measurement batch(const Options& options, const Variant& variant, const Table& t
             });
         }
     } catch (...) {
-        for (auto& thread : threads)
-            thread.request_stop();
+        abort_launch.store(true, std::memory_order_relaxed);
         launched.count_down();
+        for (auto& thread : threads)
+            thread.join();
         throw;
     }
     launched.count_down();
     const auto start = Clock::now();
     gate.arrive_and_wait();
     gate.arrive_and_wait();
+    for (auto& thread : threads)
+        thread.join();
     return {Clock::now() - start, std::accumulate(sums.begin(), sums.end(), uint64_t{0})};
 }
 
