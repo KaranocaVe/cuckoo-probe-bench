@@ -2,7 +2,7 @@
 
 MacBook Air, Apple M5, macOS 27.2.1, Homebrew Clang 23.1.6. The performance cluster reports 128 KiB L1D per core and 16 MiB shared L2. Each bucket holds four 32-bit keys and four 32-bit values. The table is 85% full. The timed thread requests high QoS. macOS can migrate it.
 
-The source and raw data are preserved from the December 2 experiment. Build the frozen harness on macOS AArch64 from the repository root. A host equivalent to the original measurement is needed for a timing comparison.
+The source and raw data are preserved from the December 2 experiment. Build the frozen harness on macOS AArch64 from the repository root with a standard library that provides `std::jthread`. A host equivalent to the original measurement is needed for a timing comparison.
 
 ```sh
 CXX=clang++ cmake --preset release

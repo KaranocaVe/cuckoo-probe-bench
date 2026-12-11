@@ -214,9 +214,10 @@ Measurement batch(const Options& options, const Variant& variant, const Table& t
     const auto start = Clock::now();
     gate.arrive_and_wait();
     gate.arrive_and_wait();
+    const auto elapsed = Clock::now() - start;
     for (auto& thread : threads)
         thread.join();
-    return {Clock::now() - start, std::accumulate(sums.begin(), sums.end(), uint64_t{0})};
+    return {elapsed, std::accumulate(sums.begin(), sums.end(), uint64_t{0})};
 }
 
 void record(const Options& options, const Table& table, double primary_share,
