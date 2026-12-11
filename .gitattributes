@@ -1,1 +1,4 @@
 * text=auto eol=lf
+
+# Preserve the archived measurement exports byte for byte.
+/results/cross-platform-2026-12-11/**/*.csv -text whitespace=cr-at-eol

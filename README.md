@@ -2,6 +2,18 @@
 
 This microbenchmark measures what SIMD, software prefetch, and independent addresses each contribute to lookup performance. Every probe kernel uses the same read-only two-choice Cuckoo table. A bucket holds four 32-bit keys followed by four 32-bit values, so the scalar, AArch64 NEON, and x86-64 SSE2 kernels share the same 32-byte layout.
 
+## Cross-platform measurements from 2026-12-11
+
+The same single-threaded lookup benchmark ran on seven CPUs, including Apple M5,
+TaiShan-v110, Ryzen 5 5600H, and four Xeons. At 256 MiB and 50% batch hits, software
+prefetch improved unrolled scalar throughput by 2.03–3.47×. With identical prefetch
+lookahead, SIMD throughput ranged from 0.96× to 1.21× that of unrolled scalar.
+Serializing the second bucket address raised dependent lookup latency by 1.58–1.79×.
+
+[Experiment notes and reproduction](results/cross-platform-2026-12-11/) ·
+[Per-seed medians](results/cross-platform-2026-12-11/medians.csv) ·
+[Comparison figure](results/cross-platform-2026-12-11/speedups.png)
+
 ## Build and run
 
 Use CMake 3.24+, a C++20 toolchain with `std::barrier`, and Python 3.9+ for tests and analysis. The CI matrix covers macOS AArch64 and Linux on AArch64 and x86-64. The executable needs only the standard and system libraries. Configure with `-DBUILD_TESTING=OFF` to build without Python.

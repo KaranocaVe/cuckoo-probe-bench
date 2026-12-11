@@ -1,0 +1,762 @@
+{
+  "revision": "2c4c3652b885da14ba3fe58807df32c9b03f5fa3",
+  "system": "Darwin",
+  "architecture": "arm64",
+  "kernel": "27.2.0",
+  "compiler": "Homebrew clang version 23.1.7",
+  "kernel_flags": [
+    "-O3",
+    "-DNDEBUG",
+    "-std=c++20",
+    "-arch",
+    "-fno-vectorize",
+    "-fno-slp-vectorize",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Wshadow"
+  ],
+  "model": "Apple M5",
+  "cpu": null,
+  "affinity": "user-interactive QoS; no fixed core",
+  "caches": [
+    {
+      "level": 1,
+      "size_bytes": 131072,
+      "type": "Data"
+    },
+    {
+      "level": 2,
+      "size_bytes": 16777216,
+      "type": "Unified"
+    }
+  ],
+  "cache_line_size": 128,
+  "before_load": [
+    7.55419921875,
+    7.07177734375,
+    6.40380859375
+  ],
+  "binary_sha256": "5305feafcc432d7160a66436032a9a1d29e147f02c21875ae6b2e1e8b1afa642",
+  "after_load": [
+    7.0693359375,
+    7.24951171875,
+    6.58984375
+  ],
+  "cases": [
+    {
+      "file": "20261202-32-batch-0.csv",
+      "rows": 99,
+      "command": [
+        "build/cuckoo-bench",
+        "--seed",
+        "20261202",
+        "--kib",
+        "32",
+        "--mode",
+        "batch",
+        "--hits",
+        "0",
+        "--rounds",
+        "9",
+        "--distance",
+        "32",
+        "--queries",
+        "2097152"
+      ]
+    },
+    {
+      "file": "20261202-32-batch-50.csv",
+      "rows": 99,
+      "command": [
+        "build/cuckoo-bench",
+        "--seed",
+        "20261202",
+        "--kib",
+        "32",
+        "--mode",
+        "batch",
+        "--hits",
+        "50",
+        "--rounds",
+        "9",
+        "--distance",
+        "32",
+        "--queries",
+        "2097152"
+      ]
+    },
+    {
+      "file": "20261202-32-batch-100.csv",
+      "rows": 99,
+      "command": [
+        "build/cuckoo-bench",
+        "--seed",
+        "20261202",
+        "--kib",
+        "32",
+        "--mode",
+        "batch",
+        "--hits",
+        "100",
+        "--rounds",
+        "9",
+        "--distance",
+        "32",
+        "--queries",
+        "2097152"
+      ]
+    },
+    {
+      "file": "20261202-32-dependent-100.csv",
+      "rows": 81,
+      "command": [
+        "build/cuckoo-bench",
+        "--seed",
+        "20261202",
+        "--kib",
+        "32",
+        "--mode",
+        "dependent",
+        "--hits",
+        "100",
+        "--rounds",
+        "9",
+        "--distance",
+        "32",
+        "--queries",
+        "1048576"
+      ]
+    },
+    {
+      "file": "20261202-2048-batch-0.csv",
+      "rows": 99,
+      "command": [
+        "build/cuckoo-bench",
+        "--seed",
+        "20261202",
+        "--kib",
+        "2048",
+        "--mode",
+        "batch",
+        "--hits",
+        "0",
+        "--rounds",
+        "9",
+        "--distance",
+        "32",
+        "--queries",
+        "2097152"
+      ]
+    },
+    {
+      "file": "20261202-2048-batch-50.csv",
+      "rows": 99,
+      "command": [
+        "build/cuckoo-bench",
+        "--seed",
+        "20261202",
+        "--kib",
+        "2048",
+        "--mode",
+        "batch",
+        "--hits",
+        "50",
+        "--rounds",
+        "9",
+        "--distance",
+        "32",
+        "--queries",
+        "2097152"
+      ]
+    },
+    {
+      "file": "20261202-2048-batch-100.csv",
+      "rows": 99,
+      "command": [
+        "build/cuckoo-bench",
+        "--seed",
+        "20261202",
+        "--kib",
+        "2048",
+        "--mode",
+        "batch",
+        "--hits",
+        "100",
+        "--rounds",
+        "9",
+        "--distance",
+        "32",
+        "--queries",
+        "2097152"
+      ]
+    },
+    {
+      "file": "20261202-2048-dependent-100.csv",
+      "rows": 81,
+      "command": [
+        "build/cuckoo-bench",
+        "--seed",
+        "20261202",
+        "--kib",
+        "2048",
+        "--mode",
+        "dependent",
+        "--hits",
+        "100",
+        "--rounds",
+        "9",
+        "--distance",
+        "32",
+        "--queries",
+        "1048576"
+      ]
+    },
+    {
+      "file": "20261202-32768-batch-0.csv",
+      "rows": 99,
+      "command": [
+        "build/cuckoo-bench",
+        "--seed",
+        "20261202",
+        "--kib",
+        "32768",
+        "--mode",
+        "batch",
+        "--hits",
+        "0",
+        "--rounds",
+        "9",
+        "--distance",
+        "32",
+        "--queries",
+        "2097152"
+      ]
+    },
+    {
+      "file": "20261202-32768-batch-50.csv",
+      "rows": 99,
+      "command": [
+        "build/cuckoo-bench",
+        "--seed",
+        "20261202",
+        "--kib",
+        "32768",
+        "--mode",
+        "batch",
+        "--hits",
+        "50",
+        "--rounds",
+        "9",
+        "--distance",
+        "32",
+        "--queries",
+        "2097152"
+      ]
+    },
+    {
+      "file": "20261202-32768-batch-100.csv",
+      "rows": 99,
+      "command": [
+        "build/cuckoo-bench",
+        "--seed",
+        "20261202",
+        "--kib",
+        "32768",
+        "--mode",
+        "batch",
+        "--hits",
+        "100",
+        "--rounds",
+        "9",
+        "--distance",
+        "32",
+        "--queries",
+        "2097152"
+      ]
+    },
+    {
+      "file": "20261202-32768-dependent-100.csv",
+      "rows": 81,
+      "command": [
+        "build/cuckoo-bench",
+        "--seed",
+        "20261202",
+        "--kib",
+        "32768",
+        "--mode",
+        "dependent",
+        "--hits",
+        "100",
+        "--rounds",
+        "9",
+        "--distance",
+        "32",
+        "--queries",
+        "1048576"
+      ]
+    },
+    {
+      "file": "20261202-262144-batch-0.csv",
+      "rows": 99,
+      "command": [
+        "build/cuckoo-bench",
+        "--seed",
+        "20261202",
+        "--kib",
+        "262144",
+        "--mode",
+        "batch",
+        "--hits",
+        "0",
+        "--rounds",
+        "9",
+        "--distance",
+        "32",
+        "--queries",
+        "4194304"
+      ]
+    },
+    {
+      "file": "20261202-262144-batch-50.csv",
+      "rows": 99,
+      "command": [
+        "build/cuckoo-bench",
+        "--seed",
+        "20261202",
+        "--kib",
+        "262144",
+        "--mode",
+        "batch",
+        "--hits",
+        "50",
+        "--rounds",
+        "9",
+        "--distance",
+        "32",
+        "--queries",
+        "4194304"
+      ]
+    },
+    {
+      "file": "20261202-262144-batch-100.csv",
+      "rows": 99,
+      "command": [
+        "build/cuckoo-bench",
+        "--seed",
+        "20261202",
+        "--kib",
+        "262144",
+        "--mode",
+        "batch",
+        "--hits",
+        "100",
+        "--rounds",
+        "9",
+        "--distance",
+        "32",
+        "--queries",
+        "4194304"
+      ]
+    },
+    {
+      "file": "20261202-262144-dependent-100.csv",
+      "rows": 81,
+      "command": [
+        "build/cuckoo-bench",
+        "--seed",
+        "20261202",
+        "--kib",
+        "262144",
+        "--mode",
+        "dependent",
+        "--hits",
+        "100",
+        "--rounds",
+        "9",
+        "--distance",
+        "32",
+        "--queries",
+        "1048576"
+      ]
+    },
+    {
+      "file": "20261202-524288-batch-50.csv",
+      "rows": 99,
+      "command": [
+        "build/cuckoo-bench",
+        "--seed",
+        "20261202",
+        "--kib",
+        "524288",
+        "--mode",
+        "batch",
+        "--hits",
+        "50",
+        "--rounds",
+        "9",
+        "--distance",
+        "32",
+        "--queries",
+        "8388608"
+      ]
+    },
+    {
+      "file": "20261203-32-batch-0.csv",
+      "rows": 99,
+      "command": [
+        "build/cuckoo-bench",
+        "--seed",
+        "20261203",
+        "--kib",
+        "32",
+        "--mode",
+        "batch",
+        "--hits",
+        "0",
+        "--rounds",
+        "9",
+        "--distance",
+        "32",
+        "--queries",
+        "2097152"
+      ]
+    },
+    {
+      "file": "20261203-32-batch-50.csv",
+      "rows": 99,
+      "command": [
+        "build/cuckoo-bench",
+        "--seed",
+        "20261203",
+        "--kib",
+        "32",
+        "--mode",
+        "batch",
+        "--hits",
+        "50",
+        "--rounds",
+        "9",
+        "--distance",
+        "32",
+        "--queries",
+        "2097152"
+      ]
+    },
+    {
+      "file": "20261203-32-batch-100.csv",
+      "rows": 99,
+      "command": [
+        "build/cuckoo-bench",
+        "--seed",
+        "20261203",
+        "--kib",
+        "32",
+        "--mode",
+        "batch",
+        "--hits",
+        "100",
+        "--rounds",
+        "9",
+        "--distance",
+        "32",
+        "--queries",
+        "2097152"
+      ]
+    },
+    {
+      "file": "20261203-32-dependent-100.csv",
+      "rows": 81,
+      "command": [
+        "build/cuckoo-bench",
+        "--seed",
+        "20261203",
+        "--kib",
+        "32",
+        "--mode",
+        "dependent",
+        "--hits",
+        "100",
+        "--rounds",
+        "9",
+        "--distance",
+        "32",
+        "--queries",
+        "1048576"
+      ]
+    },
+    {
+      "file": "20261203-2048-batch-0.csv",
+      "rows": 99,
+      "command": [
+        "build/cuckoo-bench",
+        "--seed",
+        "20261203",
+        "--kib",
+        "2048",
+        "--mode",
+        "batch",
+        "--hits",
+        "0",
+        "--rounds",
+        "9",
+        "--distance",
+        "32",
+        "--queries",
+        "2097152"
+      ]
+    },
+    {
+      "file": "20261203-2048-batch-50.csv",
+      "rows": 99,
+      "command": [
+        "build/cuckoo-bench",
+        "--seed",
+        "20261203",
+        "--kib",
+        "2048",
+        "--mode",
+        "batch",
+        "--hits",
+        "50",
+        "--rounds",
+        "9",
+        "--distance",
+        "32",
+        "--queries",
+        "2097152"
+      ]
+    },
+    {
+      "file": "20261203-2048-batch-100.csv",
+      "rows": 99,
+      "command": [
+        "build/cuckoo-bench",
+        "--seed",
+        "20261203",
+        "--kib",
+        "2048",
+        "--mode",
+        "batch",
+        "--hits",
+        "100",
+        "--rounds",
+        "9",
+        "--distance",
+        "32",
+        "--queries",
+        "2097152"
+      ]
+    },
+    {
+      "file": "20261203-2048-dependent-100.csv",
+      "rows": 81,
+      "command": [
+        "build/cuckoo-bench",
+        "--seed",
+        "20261203",
+        "--kib",
+        "2048",
+        "--mode",
+        "dependent",
+        "--hits",
+        "100",
+        "--rounds",
+        "9",
+        "--distance",
+        "32",
+        "--queries",
+        "1048576"
+      ]
+    },
+    {
+      "file": "20261203-32768-batch-0.csv",
+      "rows": 99,
+      "command": [
+        "build/cuckoo-bench",
+        "--seed",
+        "20261203",
+        "--kib",
+        "32768",
+        "--mode",
+        "batch",
+        "--hits",
+        "0",
+        "--rounds",
+        "9",
+        "--distance",
+        "32",
+        "--queries",
+        "2097152"
+      ]
+    },
+    {
+      "file": "20261203-32768-batch-50.csv",
+      "rows": 99,
+      "command": [
+        "build/cuckoo-bench",
+        "--seed",
+        "20261203",
+        "--kib",
+        "32768",
+        "--mode",
+        "batch",
+        "--hits",
+        "50",
+        "--rounds",
+        "9",
+        "--distance",
+        "32",
+        "--queries",
+        "2097152"
+      ]
+    },
+    {
+      "file": "20261203-32768-batch-100.csv",
+      "rows": 99,
+      "command": [
+        "build/cuckoo-bench",
+        "--seed",
+        "20261203",
+        "--kib",
+        "32768",
+        "--mode",
+        "batch",
+        "--hits",
+        "100",
+        "--rounds",
+        "9",
+        "--distance",
+        "32",
+        "--queries",
+        "2097152"
+      ]
+    },
+    {
+      "file": "20261203-32768-dependent-100.csv",
+      "rows": 81,
+      "command": [
+        "build/cuckoo-bench",
+        "--seed",
+        "20261203",
+        "--kib",
+        "32768",
+        "--mode",
+        "dependent",
+        "--hits",
+        "100",
+        "--rounds",
+        "9",
+        "--distance",
+        "32",
+        "--queries",
+        "1048576"
+      ]
+    },
+    {
+      "file": "20261203-262144-batch-0.csv",
+      "rows": 99,
+      "command": [
+        "build/cuckoo-bench",
+        "--seed",
+        "20261203",
+        "--kib",
+        "262144",
+        "--mode",
+        "batch",
+        "--hits",
+        "0",
+        "--rounds",
+        "9",
+        "--distance",
+        "32",
+        "--queries",
+        "4194304"
+      ]
+    },
+    {
+      "file": "20261203-262144-batch-50.csv",
+      "rows": 99,
+      "command": [
+        "build/cuckoo-bench",
+        "--seed",
+        "20261203",
+        "--kib",
+        "262144",
+        "--mode",
+        "batch",
+        "--hits",
+        "50",
+        "--rounds",
+        "9",
+        "--distance",
+        "32",
+        "--queries",
+        "4194304"
+      ]
+    },
+    {
+      "file": "20261203-262144-batch-100.csv",
+      "rows": 99,
+      "command": [
+        "build/cuckoo-bench",
+        "--seed",
+        "20261203",
+        "--kib",
+        "262144",
+        "--mode",
+        "batch",
+        "--hits",
+        "100",
+        "--rounds",
+        "9",
+        "--distance",
+        "32",
+        "--queries",
+        "4194304"
+      ]
+    },
+    {
+      "file": "20261203-262144-dependent-100.csv",
+      "rows": 81,
+      "command": [
+        "build/cuckoo-bench",
+        "--seed",
+        "20261203",
+        "--kib",
+        "262144",
+        "--mode",
+        "dependent",
+        "--hits",
+        "100",
+        "--rounds",
+        "9",
+        "--distance",
+        "32",
+        "--queries",
+        "1048576"
+      ]
+    },
+    {
+      "file": "20261203-524288-batch-50.csv",
+      "rows": 99,
+      "command": [
+        "build/cuckoo-bench",
+        "--seed",
+        "20261203",
+        "--kib",
+        "524288",
+        "--mode",
+        "batch",
+        "--hits",
+        "50",
+        "--rounds",
+        "9",
+        "--distance",
+        "32",
+        "--queries",
+        "8388608"
+      ]
+    }
+  ]
+}
